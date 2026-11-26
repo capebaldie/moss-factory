@@ -1,0 +1,91 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import catalog from "../../data/data.json";
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "MossFactory live aquarium plants",
+  description: "Live aquarium moss and aquatic plants grown in small batches.",
+  numberOfItems: catalog.products.length,
+  itemListElement: catalog.products.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: `/products/${product.slug}`,
+    name: product.name,
+  })),
+};
+---
+
+<Layout
+  title="Live Aquarium Moss and Plants — MossFactory"
+  description="Shop live Java moss, Christmas moss, flame moss, and aquarium plants. Fresh portions are grown in small batches, packed damp, and backed by a live arrival guarantee."
+>
+  <header>
+    <Header current="moss" />
+  </header>
+
+  <main id="main-content">
+    <section
+      class="bg-[#f7f9f5] px-5 pb-16 pt-28 sm:px-8 lg:px-10 lg:pb-24 lg:pt-32"
+      aria-labelledby="catalog-title"
+    >
+      <div class="mx-auto max-w-280">
+        <nav class="text-sm text-green-800" aria-label="Breadcrumb">
+          <a
+            href="/"
+            class="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
+          >
+            Home
+          </a>
+          <span class="px-2 text-green-800/60" aria-hidden="true">
+            /
+          </span>
+          <span aria-current="page">Products</span>
+        </nav>
+
+        <div class="mt-6 border-b border-green-900/15 pb-8 sm:pb-10">
+          <h1
+            id="catalog-title"
+            class="text-3xl font-semibold sm:font-bold tracking-tighter text-green-950 sm:text-5xl"
+          >
+            Moss and aquatic plants
+          </h1>
+          <p class="mt-4 max-w-2xl text-base leading-7 text-green-900/80 sm:text-lg">
+            Find the right greenery for your aquascape, from fine moss for driftwood to lush growth for rocks and small tanks.
+          </p>
+        </div>
+
+        <div class="mb-8 mt-8">
+          <p class="text-sm text-green-800">{catalog.products.length} products</p>
+        </div>
+
+        <div class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {catalog.products.map((product) => (
+            <ProductCard
+              src={product.images[0]}
+              alt={product.imageAlt}
+              name={product.name}
+              price={product.price}
+              discountedPrice={product.discountedPrice}
+              id={product.id}
+              unit={product.unit}
+              description={product.shortDescription}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(itemListSchema)}
+></script>

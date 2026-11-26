@@ -1,11 +1,435 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Footer from "../components/Footer.astro";
+import catalog from "../data/data.json";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+/* MossFactory landing page — Layout A (classic hero plus sections). Flat system: no gradients, no shadows. */
 ---
 
 <Layout>
-	<Welcome />
+  <header>
+    <Header />
+  </header>
+
+  <main id="main-content" class="bg-white text-slate-900">
+    <!-- 1. Hero -->
+    <section
+      id="hero"
+      class="relative flex min-h-screen flex-col justify-center overflow-hidden"
+    >
+      <img
+        src="/assets/landing-header.webp"
+        alt="Underwater view of a dense moss aquascape with light rays crossing the water"
+        class="absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-[#131209]/55"></div>
+
+      <div class="relative mx-auto max-w-6xl px-6 pt-8 text-center text-white">
+        <p
+          class="font-mono text-xs uppercase tracking-[0.18em] pb-5 text-white/80"
+        >
+          MossFactory · Live aquarium moss
+        </p>
+        <h1
+          class="hero-reveal hero-title mb-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] lg:text-7xl"
+        >
+          Premium <br /><span class="font-extrabold">aquatic moss</span>
+          <br /> for your aquariums
+        </h1>
+        <p
+          class="hero-reveal hero-description mx-auto mt-8 max-w-[620px] text-pretty text-base leading-7 text-white/90 sm:text-lg"
+        >
+          Java, Christmas, and flame moss cut from our own tanks, rinsed, and
+          shipped damp. Every order carries a live arrival guarantee.
+        </p>
+        <div class="hero-reveal hero-cta mt-10 flex justify-center">
+          <a
+            href="#products"
+            class="inline-block bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors duration-300 hover:bg-[#e2e2dc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#131209]"
+          >
+            See this week's portions
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="reveal-fade absolute bottom-0 left-0 right-0 border-t border-white/15"
+      >
+        <div
+          class="reveal-fade mx-auto grid max-w-6xl grid-cols-1 gap-2 px-6 py-4 font-mono text-xs text-white/70 sm:grid-cols-3"
+        >
+          <p>Live arrival guarantee</p>
+          <p>Shipped damp, boxed with insulation</p>
+          <p>Cut to order, no warehouse shelf time</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Best sellers -->
+    <section
+      id="products"
+      class="border-y border-slate-200 bg-[#f7f9f5] px-4 py-16 lg:py-20"
+    >
+      <div class="reveal mx-auto max-w-280">
+        <div
+          class="mb-10 flex flex-col gap-5 border-b border-slate-200 pb-8 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div>
+            <p
+              class="font-mono text-xs uppercase tracking-[0.18em] text-green-800"
+            >
+              Fresh from the tanks
+            </p>
+            <h2
+              class="mt-3 text-4xl font-semibold tracking-tight text-green-950 text-balance"
+            >
+              Best sellers
+            </h2>
+          </div>
+          <p
+            class="max-w-[32ch] text-sm leading-6 text-slate-600 sm:text-right"
+          >
+            Every portion ships moist, with a live arrival guarantee on the
+            order.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-12">
+          {catalog.products.map((product) => (
+            <ProductCard
+              src={product.images[0]}
+              alt={product.imageAlt}
+              name={product.name}
+              price={product.price}
+                discountedPrice={product.discountedPrice}
+              id={product.id}
+              unit={product.unit}
+              description={product.shortDescription}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Benefits -->
+    <section id="benefits" class="reveal px-4 py-16 lg:py-20 mx-auto max-w-6xl">
+      <div class="max-w-[680px] mx-auto text-center mb-10">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-green-800">
+          Why MossFactory
+        </p>
+        <h2 class="mt-3 text-3xl font-semibold text-green-950 text-balance">
+          Healthy moss, without the guesswork
+        </h2>
+      </div>
+      <ul class="grid md:grid-cols-3 gap-6">
+        <li class="border border-slate-200 bg-white p-6 flex flex-col gap-3">
+          <svg
+            aria-hidden="true"
+            class="w-6 h-6 text-green-900"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path>
+            <path d="M9 11.5l2 2 4-4"></path>
+          </svg>
+          <h3 class="text-lg font-semibold text-slate-900 text-balance">
+            No snails, ever
+          </h3>
+          <p class="text-sm text-slate-600 text-pretty">
+            Every portion is rinsed three times and inspected under bright light
+            before it ships, so damselfly larvae and hitchhiker snails stay out
+            of your tank.
+          </p>
+        </li>
+        <li class="border border-slate-200 bg-white p-6 flex flex-col gap-3">
+          <svg
+            aria-hidden="true"
+            class="w-6 h-6 text-green-900"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"></path>
+            <path d="M3 8l9 5 9-5"></path>
+            <path d="M12 13v9"></path>
+          </svg>
+          <h3 class="text-lg font-semibold text-slate-900 text-balance">
+            Arrives green, not melted
+          </h3>
+          <p class="text-sm text-slate-600 text-pretty">
+            Portions are packed damp and boxed with insulation within 48 hours
+            of harvest, so they reach you green and growing.
+          </p>
+        </li>
+        <li class="border border-slate-200 bg-white p-6 flex flex-col gap-3">
+          <svg
+            aria-hidden="true"
+            class="w-6 h-6 text-green-900"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12c3.5-4 8-4 11 0c-3 4-7.5 4-11 0Z"></path>
+            <path d="M15 12l5-3.5v7L15 12Z"></path>
+            <circle cx="7" cy="11.5" r="0.6" fill="currentColor" stroke="none"
+            ></circle>
+          </svg>
+          <h3 class="text-lg font-semibold text-slate-900 text-balance">
+            Safe from the first day
+          </h3>
+          <p class="text-sm text-slate-600 text-pretty">
+            Grown without pesticides or dips, so shrimp, snails, and bettas can
+            graze it the day it lands.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. How it works -->
+    <section id="how-it-works" class="reveal bg-[#f3f6f1] py-16 lg:py-20">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="max-w-[680px] mx-auto text-center mb-10">
+          <p
+            class="font-mono text-xs uppercase tracking-[0.18em] text-green-800"
+          >
+            Simple by design
+          </p>
+          <h2 class="mt-3 text-3xl font-semibold text-green-950 text-balance">
+            From our tanks to yours
+          </h2>
+        </div>
+        <ol class="how-steps grid md:grid-cols-3 gap-6">
+          <li class="border border-slate-200 bg-white p-6 flex flex-col gap-3">
+            <span
+              class="w-8 h-8 flex items-center justify-center bg-green-950 text-sm font-semibold text-white"
+            >
+              1
+            </span>
+            <h3 class="text-lg font-semibold text-slate-900 text-balance">
+              Pick your species
+            </h3>
+            <p class="text-sm text-slate-600 text-pretty">
+              Choose Java, Christmas, or flame moss by the portion, or take a
+              starter pack of all three.
+            </p>
+          </li>
+          <li class="border border-slate-200 bg-white p-6 flex flex-col gap-3">
+            <span
+              class="w-8 h-8 flex items-center justify-center bg-green-950 text-sm font-semibold text-white"
+            >
+              2
+            </span>
+            <h3 class="text-lg font-semibold text-slate-900 text-balance">
+              We harvest to order
+            </h3>
+            <p class="text-sm text-slate-600 text-pretty">
+              Your portion is cut, rinsed, and sealed damp on the day it ships,
+              with a tracking email on the way out.
+            </p>
+          </li>
+          <li class="border border-slate-200 bg-white p-6 flex flex-col gap-3">
+            <span
+              class="w-8 h-8 flex items-center justify-center bg-green-950 text-sm font-semibold text-white"
+            >
+              3
+            </span>
+            <h3 class="text-lg font-semibold text-slate-900 text-balance">
+              Attach and watch it fill in
+            </h3>
+            <p class="text-sm text-slate-600 text-pretty">
+              Rinse, tie or glue it to your hardscape, and trim the new tips as
+              it spreads.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much moss is one portion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A portion is a palm sized clump, roughly 3 by 3 inches laid flat, enough to start one patch on a rock or a section of driftwood. Four to six portions carpet the front glass of a standard 40 breeder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does my order ship?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We harvest the day each order ships. Orders placed before noon Eastern leave the same weekday, everything else leaves the next. You get a tracking email the moment the box goes out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the moss arrives brown or dry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every order carries a live arrival guarantee. Photograph the box and the moss within 48 hours of delivery and we either refund or replace it, your choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does moss need strong light?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All three species grow well in low to medium light. Under stronger lighting, Christmas moss thickens into tighter fronds, and flame moss grows taller and more upright."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe for shrimp, snails, and fish?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We grow without pesticides, so the moss is safe for shrimp, fry, and bettas from the first day, and it doubles as grazing ground for a cleanup crew."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I attach moss to wood or rock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tie it down with cotton thread, fishing line, or aquarium safe glue. New growth anchors itself in two to three weeks, then you can cut the thread away."
+          }
+        }
+      ]
+    }
+  </script>
 </Layout>
+
+<script>
+  /* Motion: base curve cubic-bezier(0.22, 1, 0.36, 1). IntersectionObserver driven, reduced motion aware. */
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  /* Keep scroll reveals visible while they wait for the observer. */
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+          entry.target.style.transform = "translateY(0)";
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px 120px 0px", threshold: 0 },
+  );
+  document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
+    if (reduceMotion) {
+      return;
+    }
+    el.style.transform = "translateY(18px)";
+    el.style.transition = "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)";
+    revealObserver.observe(el);
+  });
+</script>
+
+<style>
+  .how-steps {
+    --step-hover-surface: #fbfdf8;
+    --step-hover-border: #86a879;
+    --step-hover-accent: #166534;
+    --step-lift: -0.25rem;
+    --step-duration: 240ms;
+    --step-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .how-steps > li {
+    transition:
+      transform var(--step-duration) var(--step-ease),
+      border-color var(--step-duration) ease-out,
+      background-color var(--step-duration) ease-out;
+  }
+
+  .how-steps > li > span {
+    transition:
+      transform var(--step-duration) var(--step-ease),
+      background-color var(--step-duration) ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .how-steps > li:hover {
+      transform: translateY(var(--step-lift));
+      border-color: var(--step-hover-border);
+      background-color: var(--step-hover-surface);
+    }
+
+    .how-steps > li:hover > span {
+      transform: rotate(-6deg);
+      background-color: var(--step-hover-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .how-steps > li,
+    .how-steps > li > span {
+      transition: none;
+      transform: none !important;
+    }
+  }
+
+  main {
+    padding-top: 0;
+  }
+
+  .hero-reveal {
+    animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-title {
+    animation-delay: 120ms;
+  }
+
+  .hero-description {
+    animation-delay: 300ms;
+  }
+
+  .hero-cta {
+    animation-delay: 460ms;
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-reveal,
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

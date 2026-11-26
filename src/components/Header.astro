@@ -1,0 +1,161 @@
+---
+export interface Props {
+  current?: string;
+}
+const isHome = Astro.url.pathname === "/";
+const isCatalog = Astro.url.pathname.replace(/\/$/, "") === "/products";
+const inProducts = Astro.url.pathname.startsWith("/products");
+const links = [
+  { label: "Products", href: "/products/", active: inProducts, current: isCatalog ? "page" : inProducts ? "location" : undefined },
+  { label: "How it works", href: isHome ? "#how-it-works" : "/#how-it-works", active: false, current: undefined },
+];
+---
+
+<nav class="site-nav fixed left-1/2 top-4 z-40 w-[calc(100%-2.5rem)] md:max-w-130 -translate-x-1/2 rounded-full border border-[#d7dfd1] bg-[#f3f6f1] text-green-950" aria-label="Primary">
+  <div class="flex items-center justify-between gap-4 px-4 py-1.5 sm:px-5">
+    <a
+      href="/"
+      class="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-green-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
+      aria-label="MossFactory home"
+    >
+      <svg aria-hidden="true" class="h-6 w-6 text-green-900" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 2.7 1.73 5.1 4.24 6.38C8.13 16.82 7 18.61 7 20c0 3.87 3.13 7 7 7s7-3.13 7-7c0-1.39-1.13-3.18-3.24-4.62C17.27 14.1 19 11.7 19 9c0-3.87-3.13-7-7-7"></path>
+      </svg>
+      <span class="font-display text-base tracking-[-0.02em]">Moss<span class="text-green-700">Factory</span></span>
+    </a>
+
+    <div class="hidden items-center gap-2 md:flex">
+      {links.map((link) => (
+        <a href={link.href} aria-current={link.current} class:list={["nav-link", { "is-active": link.active }]}>{link.label}</a>
+      ))}
+    </div>
+    <button id="header-toggle" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-green-900/30 text-green-950 hover:bg-green-900/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-900 md:hidden" aria-expanded="false" aria-controls="header-menu" aria-label="Open menu">
+      <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path class="menu-icon" d="M4 7h16M4 12h16M4 17h16"></path>
+        <path class="close-icon" d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+  <div id="header-menu" class="mobile-menu md:hidden" inert aria-hidden="true">
+    <div class="flex flex-col gap-1 p-3">
+      {links.map((link) => (
+        <a href={link.href} aria-current={link.current} class:list={["nav-link", { "is-active": link.active }]}>{link.label}</a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".site-nav");
+  const toggle = document.getElementById("header-toggle");
+  const menu = document.getElementById("header-menu");
+
+  // URL fragments are only available in the browser, including on direct visits.
+  const syncSectionLink = () => {
+    nav?.querySelectorAll<HTMLAnchorElement>('.nav-link[href$="#how-it-works"]').forEach((link) => {
+      const active = window.location.pathname === "/" && window.location.hash === "#how-it-works";
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  syncSectionLink();
+  window.addEventListener("hashchange", syncSectionLink);
+  window.addEventListener("pageshow", syncSectionLink);
+
+  if (nav && toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.inert = !open;
+      menu.setAttribute("aria-hidden", String(!open));
+      nav.classList.toggle("menu-open", open);
+    };
+    const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !nav.contains(event.target)) setOpen(false);
+    });
+    nav.addEventListener("focusout", (event) => {
+      if (!(event.relatedTarget instanceof Node) || !nav.contains(event.relatedTarget)) setOpen(false);
+    });
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        setOpen(false);
+        toggle.focus();
+      });
+    });
+    window.matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
+      if (event.matches) {
+        const hadMenuFocus = menu.contains(document.activeElement);
+        setOpen(false);
+        if (hadMenuFocus) nav.querySelector<HTMLAnchorElement>("a")?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-nav {
+    --nav-text: #166534;
+    --nav-active: #052e16;
+    --nav-marker: #15803d;
+    --nav-marker-size: 0.375rem;
+    --nav-marker-inset: 0.25rem;
+  }
+  .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    border-radius: 4px;
+    color: var(--nav-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease-out;
+  }
+  .nav-link:hover { color: var(--nav-active); }
+  .nav-link.is-active { color: var(--nav-active); }
+  .nav-link.is-active::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--nav-marker-inset);
+    top: 50%;
+    width: var(--nav-marker-size);
+    height: var(--nav-marker-size);
+    border-radius: 50%;
+    background: var(--nav-marker);
+    transform: translateY(-50%);
+  }
+  .nav-link:focus-visible { outline: 2px solid var(--nav-text); outline-offset: 2px; }
+  .mobile-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: min(20rem, 100%);
+    max-height: calc(100dvh - 116px);
+    overflow-y: auto;
+    border: 1px solid #d7dfd1;
+    border-radius: 16px;
+    background: #f3f6f1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 180ms;
+  }
+  .mobile-menu .nav-link { min-height: 48px; border-radius: 10px; }
+  .menu-open .mobile-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .close-icon, .menu-open .menu-icon { display: none; }
+  .menu-open .close-icon { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu, .nav-link { transition: none; }
+  }
+</style>

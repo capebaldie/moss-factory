@@ -1,0 +1,351 @@
+{
+  "brand": {
+    "name": "MossFactory",
+    "tagline": "Live aquarium moss, grown to order",
+    "description": "Healthy Java, Christmas, and flame moss grown in small batches, packed damp, and shipped ready for your aquarium.",
+    "shortDescription": "Fresh aquatic plants for planted tanks.",
+    "founded": "2024",
+    "location": "[Add business location]"
+  },
+  "contact": {
+    "email": "[Add support email]",
+    "phone": "[Add phone number]",
+    "hours": "[Add customer support hours]"
+  },
+  "links": {
+    "instagram": "https://www.instagram.com/",
+    "facebook": "https://www.facebook.com/",
+    "whatsapp": "https://wa.me/",
+    "support": "[Add support URL]"
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#hero"
+    },
+    {
+      "label": "Moss",
+      "href": "#products"
+    },
+    {
+      "label": "How it works",
+      "href": "#how-it-works"
+    }
+  ],
+  "policies": {
+    "shipping": "[Add shipping regions, processing times, and shipping rates]",
+    "returns": "[Add return and cancellation policy]",
+    "liveArrivalGuarantee": "Every order is backed by a live arrival guarantee. [Add the final claim window and replacement/refund instructions]",
+    "care": "[Add care and acclimation instructions]"
+  },
+  "products": [
+    {
+      "id": "java-moss",
+      "slug": "java-moss",
+      "name": "Java Moss",
+      "category": "Moss",
+      "price": 650,
+      "unit": "per portion",
+      "availability": "in-stock",
+      "shortDescription": "A hardy aquatic moss for rocks, driftwood, and carpets.",
+      "description": "Java Moss is a versatile, hardy aquatic moss that can be attached to rocks, driftwood, or mesh to create lush aquarium carpets. Its fine, branching growth provides cover for small fish and grazing surfaces for shrimp.",
+      "images": [
+        "/assets/Java-Moss-Aquarium-Moss-2.webp",
+        "/assets/Java-Moss-Aquarium-Moss-3.webp"
+      ],
+      "imageAlt": "Vibrant Java moss portion for an aquarium",
+      "features": [
+        "Beginner friendly",
+        "Low to medium light",
+        "Safe for shrimp and fish"
+      ],
+      "care": {
+        "light": "Low to medium",
+        "co2": "Optional",
+        "growthRate": "Moderate",
+        "attachment": "Tie or glue to hardscape"
+      },
+      "discountedPrice": 580,
+      "scientificName": "Taxiphyllum barbieri"
+    },
+    {
+      "id": "pellia-moss",
+      "slug": "pellia-moss",
+      "category": "Liverwort",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Pellia Moss",
+      "scientificName": "Monosolenium tenerum",
+      "shortDescription": "A broad, branching liverwort that forms soft green cushions.",
+      "description": "Commonly sold as Pellia Moss, Monosolenium tenerum is a liverwort rather than a true moss. Its broad, forked green growth forms soft cushions in the aquarium. Secure it gently to mesh or hardscape, as the brittle growth can break apart during handling."
+    },
+    {
+      "id": "flame-moss",
+      "slug": "flame-moss",
+      "name": "Flame Moss",
+      "category": "Moss",
+      "price": 860,
+      "unit": "per portion",
+      "availability": "in-stock",
+      "shortDescription": "An aquatic moss with upright, twisting shoots.",
+      "description": "Flame Moss is known for its upright, spiralling shoots that resemble tiny green flames. Attach it to rocks or driftwood to add height and a distinctive vertical texture to an aquascape.",
+      "images": [
+        "/assets/flamemoss_5000x.webp"
+      ],
+      "imageAlt": "Flame moss growing upright underwater",
+      "features": [
+        "Upright growth habit",
+        "Low to medium light",
+        "Adds height and movement"
+      ],
+      "care": {
+        "light": "Low to medium",
+        "co2": "Optional",
+        "growthRate": "Moderate",
+        "attachment": "Tie or glue to hardscape"
+      },
+      "discountedPrice": null,
+      "scientificName": "Taxiphyllum sp. 'Flame'"
+    },
+    {
+      "id": "weeping-moss",
+      "slug": "weeping-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Weeping Moss",
+      "scientificName": "Vesicularia ferriei",
+      "shortDescription": "A lush moss with drooping, teardrop-shaped shoots.",
+      "description": "Weeping Moss develops drooping, teardrop-shaped shoots that create a soft, cascading effect. Attach it to raised driftwood or rocks to show off its hanging growth, especially in bonsai-style aquascapes."
+    },
+    {
+      "id": "christmas-moss",
+      "slug": "christmas-moss",
+      "name": "Christmas Moss",
+      "category": "Moss",
+      "price": 800,
+      "unit": "per portion",
+      "availability": "in-stock",
+      "shortDescription": "A branching moss with Christmas-tree-shaped fronds.",
+      "description": "Christmas Moss develops green, triangular fronds with branching reminiscent of a Christmas tree. It can be attached to driftwood, rocks, or mesh to create layered underwater greenery, moss walls, and carpets.",
+      "images": [
+        "/assets/Vesicularia-Montagnei-Christmas-Moss-Aquatic-Farmer-Aquatic-Plant-2.webp",
+        "/assets/Vesicularia-Montagnei-Christmas-Moss-Aquatic-Farmer-Aquatic-Plant-3.webp",
+        "/assets/Vesicularia-Montagnei-Christmas-Moss-Aquatic-Farmer-Aquatic-Plant-4.webp"
+      ],
+      "imageAlt": "Fresh Christmas moss portion ready for an aquarium",
+      "features": [
+        "Layered branching growth",
+        "Low to medium light",
+        "Great for shrimp tanks"
+      ],
+      "care": {
+        "light": "Low to medium",
+        "co2": "Optional",
+        "growthRate": "Moderate",
+        "attachment": "Tie or glue to hardscape"
+      },
+      "discountedPrice": 720,
+      "scientificName": "Vesicularia montagnei"
+    },
+    {
+      "id": "riccia-moss",
+      "slug": "riccia-moss",
+      "category": "Liverwort",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Riccia Moss",
+      "scientificName": "Riccia fluitans",
+      "shortDescription": "A bright green floating liverwort, also known as crystalwort.",
+      "description": "Riccia Moss, also called crystalwort, is a floating liverwort rather than a true moss. Its rootless, branching growth can float at the surface as cover for fry or be held against rocks with thread or mesh to form bright green cushions. Submerged growth needs regular trimming to prevent it from floating free."
+    },
+    {
+      "id": "spiky-moss",
+      "slug": "spiky-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Spiky Moss",
+      "scientificName": "Taxiphyllum sp. 'Spiky'",
+      "shortDescription": "A branching moss with pointed shoots and a bold texture.",
+      "description": "Spiky Moss has robust, branching shoots that give it a pointed, layered appearance. Attached to rocks or driftwood, it forms textured clumps that add depth to an aquarium. Its growth can spread or overhang as it develops."
+    },
+    {
+      "id": "peacock-moss",
+      "slug": "peacock-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Peacock Moss",
+      "scientificName": "Taxiphyllum sp. 'Peacock'",
+      "shortDescription": "A feather-like aquatic moss with spreading fronds.",
+      "description": "Peacock Moss has spreading, finely branched fronds reminiscent of a peacock's tail. Attach it to driftwood or rocks to add soft, layered texture to aquascapes or use it in consistently humid terrarium displays."
+    },
+    {
+      "id": "taiwan-moss",
+      "slug": "taiwan-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Taiwan Moss",
+      "scientificName": "Taxiphyllum alternans",
+      "shortDescription": "A delicate moss with fine, spreading branches.",
+      "description": "Taiwan Moss has delicate, finely branched shoots that create a feathery texture. It can be attached to driftwood, rocks, or mesh for natural-looking greenery and moss walls. It is distinct from Christmas Moss, Vesicularia montagnei."
+    },
+    {
+      "id": "mini-taiwan-moss",
+      "slug": "mini-taiwan-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Mini Taiwan Moss",
+      "scientificName": "Isopterygium sp. 'Mini Taiwan'",
+      "shortDescription": "A fine-textured moss for compact aquascapes.",
+      "description": "Mini Taiwan Moss is commonly traded as Isopterygium sp.; its exact species identity is unresolved. Its fine, compact branching suits nano aquariums and bonsai-style driftwood, with spreading or overhanging growth as it develops."
+    },
+    {
+      "id": "mini-spiky-moss",
+      "slug": "mini-spiky-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Mini Spiky Moss",
+      "scientificName": "Taxiphyllum sp. 'Mini Spiky'",
+      "shortDescription": "A compact trade form with fine, pointed branching.",
+      "description": "Mini Spiky Moss is traded as a compact Taxiphyllum moss with fine, pointed, layered shoots. Its small-scale texture suits nano aquariums and bonsai-style driftwood. Trim as needed to maintain its shape; growth and maintenance depend on aquarium conditions."
+    },
+    {
+      "id": "mini-christmas-moss",
+      "slug": "mini-christmas-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Mini Christmas Moss",
+      "scientificName": "Vesicularia sp. 'Mini Christmas'",
+      "shortDescription": "A densely branched moss for small, detailed aquascapes.",
+      "description": "Mini Christmas Moss is a trade form of Vesicularia with fine, densely branched growth. Its compact texture suits nano aquariums, driftwood canopies, and foreground details. Its species identity is not firmly established."
+    },
+    {
+      "id": "phoenix-moss",
+      "slug": "phoenix-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Phoenix Moss / US Fissidens",
+      "scientificName": "Fissidens fontanus",
+      "shortDescription": "A slow-growing aquatic moss with delicate, fan-like fronds.",
+      "description": "Phoenix Moss, also known as US Fissidens, is a slow-growing aquatic moss with delicate, feather-like fronds. It forms soft tufts on rocks and driftwood, adding fine texture and grazing surfaces for shrimp. Its slow growth helps keep trimming needs modest."
+    },
+    {
+      "id": "mini-pellia",
+      "slug": "mini-pellia",
+      "category": "Liverwort",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Mini Pellia",
+      "scientificName": "Riccardia chamedryfolia",
+      "shortDescription": "A compact, coral-like liverwort for rocks and driftwood.",
+      "description": "Mini Pellia is a small liverwort rather than a true moss. Its finely branched, coral-like growth forms compact green clusters on rocks or driftwood. It grows slowly and adds intricate detail to aquarium hardscape."
+    },
+    {
+      "id": "fissidens-crispulus",
+      "slug": "fissidens-crispulus",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Fissidens Crispulus / Zipper Moss",
+      "scientificName": "Fissidens crispulus",
+      "shortDescription": "A fine-leaved moss with neatly paired, fern-like leaves.",
+      "description": "Fissidens crispulus, also called Zipper Moss, is a small moss with fine, paired leaves that give its shoots a fern-like appearance. It adds delicate texture to rocks and wood in aquascapes. Fissidens zippelianus is a synonym of this species."
+    },
+    {
+      "id": "mini-weeping-moss",
+      "slug": "mini-weeping-moss",
+      "category": "Moss",
+      "price": 600,
+      "unit": "per portion",
+      "availability": "Enquire for availability",
+      "images": [],
+      "imageAlt": "",
+      "features": [],
+      "care": null,
+      "discountedPrice": null,
+      "name": "Mini Weeping Moss",
+      "scientificName": "Callicostella prabaktiana",
+      "shortDescription": "A creeping moss that grows closely against rocks and wood.",
+      "description": "Sold here under the trade name Mini Weeping Moss, Callicostella prabaktiana has creeping shoots that grow closely against rocks and driftwood. It creates textured green mats and is distinct from Weeping Moss, Vesicularia ferriei. Common names vary between suppliers."
+    }
+  ]
+}

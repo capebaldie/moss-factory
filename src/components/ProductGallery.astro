@@ -1,0 +1,105 @@
+---
+export interface Props {
+  images: string[];
+  alt: string;
+  name: string;
+  discountLabel?: string;
+}
+
+const { images, alt, name, discountLabel } = Astro.props;
+const hasMultipleImages = images.length > 1;
+---
+
+<div
+  class:list={[
+    "product-gallery grid gap-4",
+    { "sm:grid-cols-[7rem_1fr]": hasMultipleImages },
+  ]}
+  data-product-gallery
+>
+  {hasMultipleImages && (
+    <div
+      class="order-2 grid content-start grid-cols-3 gap-2 sm:order-1 sm:grid-cols-1"
+      role="group"
+      aria-label={`${name} photos`}
+    >
+      {images.map((image, index) => (
+        <button
+          type="button"
+          class="gallery-thumbnail aspect-square w-full overflow-hidden rounded-xl border border-green-900/10 bg-white transition-colors hover:border-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 motion-reduce:transition-none"
+          aria-label={`Show image ${index + 1} of ${images.length}`}
+          aria-pressed={index === 0 ? "true" : "false"}
+          data-gallery-thumbnail
+          data-image-src={image}
+          data-image-alt={index === 0 ? alt : `${name} detail view ${index + 1}`}
+        >
+          <img
+            src={image}
+            alt=""
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div
+    class:list={[
+      "relative order-1 aspect-4/3 overflow-hidden rounded-2xl border border-green-900/10 bg-[#eef1eb]",
+      { "sm:order-2 sm:aspect-5/4": hasMultipleImages },
+    ]}
+  >
+    {images[0] ? (
+      <img
+        src={images[0]}
+        alt={alt}
+        class="h-full w-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+        data-gallery-main
+      />
+    ) : (
+      <p class="flex h-full items-center justify-center text-sm font-medium text-green-900">
+        Photo coming soon
+      </p>
+    )}
+    {discountLabel && (
+      <span class="absolute left-4 top-4 rounded-full bg-green-800 px-3 py-1.5 text-xs font-semibold text-white">
+        {discountLabel}
+      </span>
+    )}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-product-gallery]").forEach((gallery) => {
+    const mainImage = gallery.querySelector<HTMLImageElement>("[data-gallery-main]");
+    if (!mainImage) return;
+
+    const thumbnails = gallery.querySelectorAll<HTMLButtonElement>(
+      "[data-gallery-thumbnail]",
+    );
+    thumbnails.forEach((thumbnail) => {
+      thumbnail.addEventListener("click", () => {
+        const imageSrc = thumbnail.dataset.imageSrc;
+        const imageAlt = thumbnail.dataset.imageAlt;
+        if (imageSrc === undefined || imageAlt === undefined) {
+          throw new Error("Product gallery thumbnail is missing image data.");
+        }
+
+        mainImage.src = imageSrc;
+        mainImage.alt = imageAlt;
+        thumbnails.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === thumbnail));
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .gallery-thumbnail[aria-pressed="true"] {
+    border-color: #166534;
+  }
+</style>

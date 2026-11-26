@@ -1,0 +1,132 @@
+---
+export interface Props {
+  src?: string;
+  alt: string;
+  name: string;
+  price: number | null;
+  discountedPrice?: number | null;
+  id: string;
+  unit: string;
+  description: string;
+}
+const { src, alt, name, price, discountedPrice, id, unit, description } = Astro.props;
+const hasDiscount = typeof price === "number" && typeof discountedPrice === "number" && Number.isFinite(discountedPrice) && discountedPrice >= 0 && discountedPrice < price;
+const currentPrice = hasDiscount ? discountedPrice! : price;
+const formatPrice = (value: number) => new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+}).format(value);
+---
+
+<article
+  id={`product-${id}`}
+  class="group flex flex-col rounded-2xl border border-green-900/10 bg-white transition-colors duration-300 hover:border-green-800/40 focus-within:border-green-800/50 motion-reduce:transition-none"
+>
+  <a
+    href={`/products/${id}`}
+    class="flex flex-1 flex-col rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-900"
+  >
+    <div class="relative aspect-4/3 overflow-hidden rounded-t-2xl bg-[#eef1eb]">
+      {src ? (
+        <img
+          src={src}
+          alt={alt}
+          class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          loading="lazy"
+        />
+      ) : (
+        <div class="flex h-full flex-col items-center justify-center gap-3 text-green-900">
+          <svg
+            aria-hidden="true"
+            class="h-10 w-10"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M24 38V12M24 23c-7 0-12-4-12-11 7 0 12 4 12 11Zm0 7c7 0 12-4 12-11-7 0-12 4-12 11Z" />
+          </svg>
+          <span class="text-sm font-medium">Photo coming soon</span>
+        </div>
+      )}
+      {hasDiscount && (
+        <span class="offer-badge">
+          Save {formatPrice(price! - currentPrice!)}
+        </span>
+      )}
+    </div>
+    <div class="flex flex-1 flex-col px-5 py-5 sm:px-6 sm:py-6">
+      <h3
+        class="text-xl font-semibold leading-tight text-slate-900 text-wrap-balance"
+      >
+        {name}
+      </h3>
+      <p class="mt-2 text-sm leading-6 line-clamp-2 text-slate-600 text-wrap-pretty">
+        {description}
+      </p>
+      <div class="mt-auto pt-3">
+        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          {hasDiscount && (
+            <span class="text-sm tabular-nums text-slate-500">
+              <span class="sr-only">Original price </span>
+              <del class="decoration-1">{formatPrice(price!)}</del>
+            </span>
+          )}
+          <p
+            class:list={[
+              "text-2xl font-bold tabular-nums text-green-950",
+              { "offer-price": hasDiscount },
+            ]}
+          >
+            {hasDiscount && <span class="sr-only">Offer price </span>}
+            {currentPrice === null ? "Enquire for price" : formatPrice(currentPrice)}
+          </p>
+          <p class="text-sm text-slate-600">{unit}</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between border-t border-green-900/10 pt-4 text-sm font-semibold text-green-900">
+          <span>View details</span>
+          <svg
+            aria-hidden="true"
+            class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </a>
+</article>
+
+<style>
+  article {
+    --offer-green: #166534;
+    --offer-ink: #ffffff;
+    --offer-inset: 0.625rem;
+    --offer-radius: 10px;
+  }
+  .offer-badge {
+    white-space: nowrap;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem var(--offer-inset);
+    border-radius: var(--offer-radius);
+    background: var(--offer-green);
+    color: var(--offer-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+  }
+  .offer-price { color: var(--offer-green); }
+</style>
