@@ -16,10 +16,7 @@ import catalog from "../data/data.json";
 
   <main id="main-content" class="bg-white text-slate-900">
     <!-- 1. Hero -->
-    <section
-      id="hero"
-      class="relative flex min-h-screen flex-col justify-center overflow-hidden"
-    >
+    <section id="hero" class="relative flex min-h-dvh flex-col overflow-hidden">
       <img
         src={sitePath("/assets/landing-header.webp")}
         alt="Underwater view of a dense moss aquascape with light rays crossing the water"
@@ -29,16 +26,16 @@ import catalog from "../data/data.json";
       />
       <div class="absolute inset-0 bg-[#131209]/55"></div>
 
-      <div class="relative mx-auto max-w-6xl px-6 pt-8 text-center text-white">
+      <div class="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 pb-8 pt-28 text-center text-white sm:pt-32">
         <p class="font-mono text-xs uppercase tracking-[0.18em] pb-5 text-white/80">
           MossFactory · Live aquarium moss
         </p>
-        <h1 class="hero-reveal hero-title mb-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] lg:text-7xl">
+        <h1 class="hero-reveal hero-title mb-6 text-5xl font-semibold leading-[1.05] tracking-[-0.035em] lg:text-7xl">
           Premium <br />
           <span class="font-extrabold">aquatic moss</span>
           <br /> for your aquariums
         </h1>
-        <p class="hero-reveal hero-description mx-auto mt-8 max-w-[620px] text-pretty text-base leading-7 text-white/90 sm:text-lg">
+        <p class="hero-reveal hero-description mx-auto mt-8 max-w-155 text-pretty text-base leading-7 text-white/90 sm:text-lg">
           Java, Christmas, and flame moss cut from our own tanks, rinsed, and
           shipped damp. Every order carries a live arrival guarantee.
         </p>
@@ -52,7 +49,7 @@ import catalog from "../data/data.json";
         </div>
       </div>
 
-      <div class="reveal-fade absolute bottom-0 left-0 right-0 border-t border-white/15">
+      <div class="reveal-fade relative w-full border-t border-white/15">
         <div class="reveal-fade mx-auto grid max-w-6xl grid-cols-1 gap-2 px-6 py-4 font-mono text-xs text-white/70 sm:grid-cols-3">
           <p>Live arrival guarantee</p>
           <p>Shipped damp, boxed with insulation</p>
