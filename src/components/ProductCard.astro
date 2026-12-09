@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../utils/paths";
 export interface Props {
   src?: string;
   alt: string;
@@ -24,13 +25,13 @@ const formatPrice = (value: number) => new Intl.NumberFormat("en-IN", {
   class="group flex flex-col rounded-2xl border border-green-900/10 bg-white transition-colors duration-300 hover:border-green-800/40 focus-within:border-green-800/50 motion-reduce:transition-none"
 >
   <a
-    href={`/products/${id}`}
+    href={sitePath(`/products/${id}`)}
     class="flex flex-1 flex-col rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-900"
   >
     <div class="relative aspect-4/3 overflow-hidden rounded-t-2xl bg-[#eef1eb]">
       {src ? (
         <img
-          src={src}
+          src={sitePath(src)}
           alt={alt}
           class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           loading="lazy"

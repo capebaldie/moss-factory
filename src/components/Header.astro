@@ -1,20 +1,22 @@
 ---
+import { sitePath } from "../utils/paths";
 export interface Props {
   current?: string;
 }
-const isHome = Astro.url.pathname === "/";
-const isCatalog = Astro.url.pathname.replace(/\/$/, "") === "/products";
-const inProducts = Astro.url.pathname.startsWith("/products");
+const path = Astro.url.pathname.slice(sitePath("").replace(/\/$/, "").length) || "/";
+const isHome = path === "/";
+const isCatalog = path.replace(/\/$/, "") === "/products";
+const inProducts = path.startsWith("/products");
 const links = [
-  { label: "Products", href: "/products/", active: inProducts, current: isCatalog ? "page" : inProducts ? "location" : undefined },
-  { label: "How it works", href: isHome ? "#how-it-works" : "/#how-it-works", active: false, current: undefined },
+  { label: "Products", href: sitePath("/products/"), active: inProducts, current: isCatalog ? "page" : inProducts ? "location" : undefined },
+  { label: "How it works", href: isHome ? "#how-it-works" : sitePath("/#how-it-works"), active: false, current: undefined },
 ];
 ---
 
 <nav class="site-nav fixed left-1/2 top-4 z-40 w-[calc(100%-2.5rem)] md:max-w-130 -translate-x-1/2 rounded-full border border-[#d7dfd1] bg-[#f3f6f1] text-green-950" aria-label="Primary">
   <div class="flex items-center justify-between gap-4 px-4 py-1.5 sm:px-5">
     <a
-      href="/"
+      href={sitePath("/")}
       class="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-green-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
       aria-label="MossFactory home"
     >
@@ -53,7 +55,7 @@ const links = [
   // URL fragments are only available in the browser, including on direct visits.
   const syncSectionLink = () => {
     nav?.querySelectorAll<HTMLAnchorElement>('.nav-link[href$="#how-it-works"]').forEach((link) => {
-      const active = window.location.pathname === "/" && window.location.hash === "#how-it-works";
+      const active = window.location.pathname.replace(/\/$/, "") === import.meta.env.BASE_URL.replace(/\/$/, "") && window.location.hash === "#how-it-works";
       link.classList.toggle("is-active", active);
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");

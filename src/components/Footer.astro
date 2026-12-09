@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../utils/paths";
 
 ---
 
@@ -9,7 +10,7 @@
     >
       <div class="min-w-0">
         <a
-          href="/"
+          href={sitePath("/")}
           class="inline-flex items-center gap-2 text-lg font-semibold tracking-tight text-green-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50"
           aria-label="MossFactory home"
         >
@@ -39,11 +40,11 @@
       <nav aria-label="Footer" class="min-w-0">
         <h2 class="footer-heading">Explore</h2>
         <ul class="mt-5 grid gap-1 text-sm text-slate-600">
-          <li><a href="/shipping" class="footer-link">Shipping</a></li>
-          <li><a href="/returns" class="footer-link">Returns</a></li>
-          <li><a href="/privacy" class="footer-link">Privacy policy</a></li>
-          <li><a href="/terms" class="footer-link">Terms of service</a></li>
-          <li><a href="/contact" class="footer-link">Contact</a></li>
+          <li><a href={sitePath("/shipping")} class="footer-link">Shipping</a></li>
+          <li><a href={sitePath("/returns")} class="footer-link">Returns</a></li>
+          <li><a href={sitePath("/privacy")} class="footer-link">Privacy policy</a></li>
+          <li><a href={sitePath("/terms")} class="footer-link">Terms of service</a></li>
+          <li><a href={sitePath("/contact")} class="footer-link">Contact</a></li>
         </ul>
       </nav>
 

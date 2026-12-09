@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../utils/paths";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import ProductCard from "../components/ProductCard.astro";
@@ -20,7 +21,7 @@ import catalog from "../data/data.json";
       class="relative flex min-h-screen flex-col justify-center overflow-hidden"
     >
       <img
-        src="/assets/landing-header.webp"
+        src={sitePath("/assets/landing-header.webp")}
         alt="Underwater view of a dense moss aquascape with light rays crossing the water"
         class="absolute inset-0 h-full w-full object-cover"
         loading="eager"
@@ -130,7 +131,7 @@ import catalog from "../data/data.json";
           preload="metadata"
           aria-label="MossFactory video"
         >
-          <source src="/assets/home-ad.webm" type="video/webm" />
+          <source src={sitePath("/assets/home-ad.webm")} type="video/webm" />
           Your browser does not support embedded video.
         </video>
       </div>

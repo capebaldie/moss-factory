@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../../utils/paths";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -14,7 +15,7 @@ const itemListSchema = {
   itemListElement: catalog.products.map((product, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: `/products/${product.slug}`,
+    url: sitePath(`/products/${product.slug}`),
     name: product.name,
   })),
 };
@@ -36,7 +37,7 @@ const itemListSchema = {
       <div class="mx-auto max-w-280">
         <nav class="text-sm text-green-800" aria-label="Breadcrumb">
           <a
-            href="/"
+            href={sitePath("/")}
             class="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
           >
             Home
