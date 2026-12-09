@@ -41,6 +41,7 @@
   "products": [
     {
       "id": "java-moss",
+      "featured": true,
       "slug": "java-moss",
       "name": "Java Moss",
       "category": "Moss",
@@ -87,6 +88,7 @@
     },
     {
       "id": "flame-moss",
+      "featured": true,
       "slug": "flame-moss",
       "name": "Flame Moss",
       "category": "Moss",
@@ -132,6 +134,7 @@
     },
     {
       "id": "christmas-moss",
+      "featured": true,
       "slug": "christmas-moss",
       "name": "Christmas Moss",
       "category": "Moss",
@@ -179,6 +182,7 @@
     },
     {
       "id": "spiky-moss",
+      "featured": true,
       "slug": "spiky-moss",
       "category": "Moss",
       "price": 600,
@@ -230,6 +234,7 @@
     },
     {
       "id": "mini-taiwan-moss",
+      "featured": true,
       "slug": "mini-taiwan-moss",
       "category": "Moss",
       "price": 600,
@@ -281,6 +286,7 @@
     },
     {
       "id": "phoenix-moss",
+      "featured": true,
       "slug": "phoenix-moss",
       "category": "Moss",
       "price": 600,
